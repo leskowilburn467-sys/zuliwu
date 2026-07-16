@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>礼物租赁中心</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        /* 自动读取 TG 用户的主题颜色进行适配 */
+        body {
+            font-family: sans-serif;
+            background-color: var(--tg-theme-bg-color, #f4f4f5);
+            color: var(--tg-theme-text-color, #000);
+            padding: 20px;
+            margin: 0;
+        }
+        .header { text-align: center; margin-bottom: 20px; }
+        .gift-card {
+            background-color: var(--tg-theme-secondary-bg-color, #fff);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .gift-title { font-size: 18px; font-weight: bold; margin: 0 0 10px 0; }
+        .gift-price { font-size: 14px; color: #666; margin-bottom: 15px; }
+        .rent-btn {
+            background-color: var(--tg-theme-button-color, #3390ec);
+            color: var(--tg-theme-button-text-color, #fff);
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>🎁 礼物租赁中心</h2>
+        <p>请选择您想要的礼物</p>
+    </div>
+
+    <div class="gift-card">
+        <h3 class="gift-title">Nintendo Switch 游戏机</h3>
+        <p class="gift-price">日租金: ￥15 | 押金: ￥1500</p>
+        <button class="rent-btn" onclick="rentItem('Nintendo Switch')">我要租借</button>
+    </div>
+
+    <div class="gift-card">
+        <h3 class="gift-title">富士拍立得相机</h3>
+        <p class="gift-price">日租金: ￥10 | 押金: ￥500</p>
+        <button class="rent-btn" onclick="rentItem('富士拍立得相机')">我要租借</button>
+    </div>
+
+    <script>
+        // 初始化 TG Web App 对象
+        let tg = window.Telegram.WebApp;
+        
+        // 告诉 TG 展开到全屏高度
+        tg.expand(); 
+
+        // 点击按钮触发的函数
+        function rentItem(itemName) {
+            // 给用户一个视觉反馈
+            tg.MainButton.text = "正在处理...";
+            tg.MainButton.show();
+            
+            // 将用户选择的物品打包成 JSON 数据，发送回我们的 Python 机器人
+            let data = JSON.stringify({
+                action: 'rent_request',
+                item: itemName
+            });
+            tg.sendData(data);
+        }
+    </script>
+</body>
+</html>
